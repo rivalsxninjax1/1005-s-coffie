@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1005's Brew — Specialty Coffee near Al Madam Dunes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<style>
+  :root{
+    --espresso:#2a1a11;
+    --espresso-2:#3c2718;
+    --cream:#f6efe4;
+    --cream-2:#efe4d2;
+    --caramel:#c88a3e;
+    --caramel-d:#a96f2b;
+    --terra:#b5532f;
+    --ink:#241611;
+    --muted:#7a6554;
+    --line:rgba(42,26,17,.12);
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
+  .ar{font-size:.9em;opacity:.8;direction:rtl}
+
+  /* top bar */
+  header{position:sticky;top:0;z-index:40;background:rgba(42,26,17,.92);backdrop-filter:blur(8px);color:var(--cream)}
+  .bar{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:720px;margin:0 auto}
+  .brand{font-family:var(--serif);font-weight:700;font-size:1.15rem;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--caramel)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.92rem;padding:10px 16px;border-radius:999px;transition:transform .15s,box-shadow .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-wa{background:#25D366;color:#063a1e}
+  .btn-cta{background:var(--caramel);color:var(--espresso)}
+  .btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(246,239,228,.4)}
+  .bar .btn{padding:8px 14px;font-size:.85rem}
+
+  /* hero */
+  .hero{position:relative;background:
+      radial-gradient(120% 80% at 70% 0%,#5a3a22 0%,#3c2718 45%,#2a1a11 100%);
+      color:var(--cream);overflow:hidden;padding:54px 0 0}
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--caramel);margin-bottom:14px}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.3rem,8vw,3.5rem);line-height:1.02;margin-bottom:10px}
+  .hero .tag{font-size:1.05rem;max-width:30ch;color:#ecdcc6;margin-bottom:6px}
+  .hero .tag.ar{margin-bottom:26px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:70px}
+  .dunes{position:absolute;left:0;right:0;bottom:-1px;width:100%;z-index:1;display:block}
+  .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;padding-bottom:30px}
+  .pill{background:rgba(246,239,228,.1);border:1px solid rgba(246,239,228,.18);border-radius:999px;padding:7px 13px;font-size:.82rem;display:flex;align-items:center;gap:7px}
+
+  /* info strip */
+  .strip{background:var(--espresso);color:var(--cream);border-top:1px solid rgba(246,239,228,.12)}
+  .strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:16px 20px;text-align:center}
+  .strip .k{font-size:.72rem;letter-spacing:1px;text-transform:uppercase;color:var(--caramel)}
+  .strip .v{font-size:.92rem;font-weight:600;margin-top:2px}
+
+  section{padding:46px 0}
+  .sec-head{text-align:center;margin-bottom:30px}
+  .sec-head .eyebrow{color:var(--caramel-d)}
+  .sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.7rem,5vw,2.2rem);line-height:1.1}
+  .sec-head p{color:var(--muted);margin-top:8px}
+
+  /* menu */
+  .menu-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 20px;box-shadow:0 10px 30px rgba(42,26,17,.06)}
+  .m-item{display:flex;align-items:baseline;gap:12px;padding:15px 0;border-bottom:1px dashed var(--line)}
+  .m-item:last-child{border-bottom:0}
+  .m-name{font-weight:600}
+  .m-name small{display:block;font-weight:400;color:var(--muted);font-size:.82rem}
+  .m-dots{flex:1;border-bottom:1px dotted rgba(42,26,17,.25);transform:translateY(-4px)}
+  .m-price{font-family:var(--serif);font-weight:600;color:var(--caramel-d);white-space:nowrap}
+  .menu-note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:16px}
+
+  /* why */
+  .why{background:var(--cream-2)}
+  .why-grid{display:grid;gap:16px}
+  .why-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+  .why-card .ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--caramel),var(--terra));display:grid;place-items:center;font-size:1.4rem;margin-bottom:12px}
+  .why-card h3{font-family:var(--serif);font-size:1.15rem;margin-bottom:5px}
+  .why-card p{color:var(--muted);font-size:.92rem}
+
+  /* gallery */
+  .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .gal .ph{aspect-ratio:1/1;border-radius:14px;display:grid;place-items:center;color:rgba(255,255,255,.8);font-size:.8rem;text-align:center;padding:10px;font-weight:600;letter-spacing:.5px}
+  .gal .ph:nth-child(1){background:linear-gradient(135deg,#6f4a2c,#3c2718)}
+  .gal .ph:nth-child(2){background:linear-gradient(135deg,#c88a3e,#a96f2b)}
+  .gal .ph:nth-child(3){background:linear-gradient(135deg,#b5532f,#7a3419)}
+  .gal .ph:nth-child(4){background:linear-gradient(135deg,#4a3827,#2a1a11)}
+
+  /* location */
+  .loc{background:var(--espresso);color:var(--cream)}
+  .loc .sec-head h2{color:var(--cream)}
+  .loc .sec-head .eyebrow{color:var(--caramel)}
+  .loc-card{background:rgba(246,239,228,.06);border:1px solid rgba(246,239,228,.14);border-radius:18px;padding:26px;text-align:center}
+  .loc-card .addr{font-size:1.05rem;margin-bottom:4px}
+  .loc-card .hours{color:#cbb9a3;font-size:.92rem;margin:14px 0 20px}
+  .loc-card .hours b{color:var(--cream)}
+
+  footer{background:#1d120b;color:#cbb9a3;text-align:center;padding:34px 20px 110px}
+  footer .brand{justify-content:center;color:var(--cream);margin-bottom:14px}
+  .social{display:flex;justify-content:center;gap:12px;margin:16px 0}
+  .social a{width:44px;height:44px;border-radius:50%;background:rgba(246,239,228,.08);display:grid;place-items:center;transition:background .15s}
+  .social a:hover{background:var(--caramel)}
+  .social svg{width:20px;height:20px;fill:var(--cream)}
+  footer small{display:block;font-size:.78rem;opacity:.6;margin-top:14px}
+
+  /* floating WA */
+  .fab{position:fixed;right:16px;bottom:16px;z-index:50;background:#25D366;color:#063a1e;display:flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+  .fab svg{width:22px;height:22px;fill:#063a1e}
+
+  @media(min-width:620px){
+    .why-grid{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand"><span class="dot"></span>1005's Brew</div>
+    <a class="btn btn-wa" href="https://wa.me/971500000000?text=Hi%2C%20I'd%20like%20to%20order%20from%201005's%20Brew">Order</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Al Madam · Sharjah, UAE</span>
+    <h1>1005's Brew</h1>
+    <p class="tag">Specialty coffee, brewed fresh — your stop on the way to the Al Madam dunes.</p>
+    <p class="tag ar" lang="ar" dir="rtl">قهوة مختصة طازجة — محطتك في طريقك إلى كثبان المدام.</p>
+    <div class="hero-cta">
+      <a class="btn btn-wa" href="https://wa.me/971500000000?text=Hi%2C%20I'd%20like%20to%20order%20from%201005's%20Brew">
+        Order on WhatsApp</a>
+      <a class="btn btn-ghost" href="https://maps.app.goo.gl/q6CKG8z2d3fa6rEu6" target="_blank" rel="noopener">
+        Get Directions</a>
+    </div>
+  </div>
+  <svg class="dunes" viewBox="0 0 720 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,70 C120,40 240,85 360,60 C480,35 600,80 720,55 L720,90 L0,90 Z" fill="#f6efe4"/>
+  </svg>
+</section>
+
+<!-- INFO STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div><div class="k">Open</div><div class="v">7 AM – 11 PM</div></div>
+    <div><div class="k">Where</div><div class="v">Nazwa, Al Madam</div></div>
+    <div><div class="k">Style</div><div class="v">Specialty ☕</div></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The Menu</span>
+      <h2>What we pour</h2>
+      <p>A short, honest menu done well.</p>
+    </div>
+    <div class="menu-card">
+      <div class="m-item"><div class="m-name">Spanish Latte <small>house favourite</small></div><div class="m-dots"></div><div class="m-price">18 AED</div></div>
+      <div class="m-item"><div class="m-name">Iced Spanish Latte</div><div class="m-dots"></div><div class="m-price">20 AED</div></div>
+      <div class="m-item"><div class="m-name">Cappuccino</div><div class="m-dots"></div><div class="m-price">16 AED</div></div>
+      <div class="m-item"><div class="m-name">Espresso / Double</div><div class="m-dots"></div><div class="m-price">12 AED</div></div>
+      <div class="m-item"><div class="m-name">V60 Pour Over <small>single origin</small></div><div class="m-dots"></div><div class="m-price">22 AED</div></div>
+      <div class="m-item"><div class="m-name">Cold Brew</div><div class="m-dots"></div><div class="m-price">20 AED</div></div>
+      <div class="m-item"><div class="m-name">Karak Chai</div><div class="m-dots"></div><div class="m-price">6 AED</div></div>
+      <div class="m-item"><div class="m-name">Butter Croissant</div><div class="m-dots"></div><div class="m-price">12 AED</div></div>
+      <div class="m-item"><div class="m-name">Date Cake</div><div class="m-dots"></div><div class="m-price">15 AED</div></div>
+    </div>
+    <p class="menu-note">Sample menu — swap in your real items & prices.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Why stop here</span>
+      <h2>More than a coffee run</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="ic">☕</div>
+        <h3>Specialty beans</h3>
+        <p>Freshly brewed espresso and slow pour-overs — not your average gas-station cup.</p>
+      </div>
+      <div class="why-card">
+        <div class="ic">🏜️</div>
+        <h3>Dune-trip ready</h3>
+        <p>The perfect fuel stop before or after the Al Madam desert and buried village.</p>
+      </div>
+      <div class="why-card">
+        <div class="ic">🛵</div>
+        <h3>Grab &amp; go</h3>
+        <p>Order ahead on WhatsApp and we'll have it ready. Takeaway and delivery nearby.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The Vibe</span>
+      <h2>A look inside</h2>
+    </div>
+    <div class="gal">
+      <div class="ph">Your coffee shot</div>
+      <div class="ph">The counter</div>
+      <div class="ph">Desert view</div>
+      <div class="ph">Happy customers</div>
+    </div>
+    <p class="menu-note">Replace these with 4 real photos of the shop.</p>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="loc" id="visit">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Visit Us</span>
+      <h2>Find 1005's Brew</h2>
+    </div>
+    <div class="loc-card">
+      <div class="addr">Nazwa, Al Madam — Sharjah, UAE</div>
+      <div class="ar" lang="ar" dir="rtl">نزوى، المدام — الشارقة، الإمارات</div>
+      <div class="hours">Open daily · <b>7:00 AM – 11:00 PM</b></div>
+      <a class="btn btn-cta" href="https://maps.app.goo.gl/q6CKG8z2d3fa6rEu6" target="_blank" rel="noopener">Open in Google Maps →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand"><span class="dot"></span>1005's Brew</div>
+  <p>Specialty coffee near the Al Madam dunes.</p>
+  <div class="social">
+    <a href="https://wa.me/971500000000" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.6-3-1.3-5-4.4-5.2-4.6-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.4 0 .2 0 .9-.2 1.5Z"/></svg></a>
+    <a href="tel:+971500000000" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11 11 0 0 0 3.5.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.5a1 1 0 0 1-.3 1l-2.2 2.3Z"/></svg></a>
+    <a href="https://instagram.com" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.1.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.1-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.1-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.1 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.3-.6.7-.8 1.2-.2.4-.3 1-.4 2.1C2.9 9.8 2.9 10.1 2.9 12s0 2.2.1 3.4c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.3.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.3.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.5.1-3.4s0-2.2-.1-3.4c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.3-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1Zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2Zm5.1-.3a1.1 1.1 0 1 1-2.3 0 1.1 1.1 0 0 1 2.3 0Z"/></svg></a>
+  </div>
+  <small>© 2026 1005's Brew · Demo site</small>
+</footer>
+
+<a class="fab" href="https://wa.me/971500000000?text=Hi%2C%20I'd%20like%20to%20order%20from%201005's%20Brew">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.6-3-1.3-5-4.4-5.2-4.6-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4a1 1 0 0 1 .7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6c-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.8.9c.3.1.5.2.5.4 0 .2 0 .9-.2 1.5Z"/></svg>
+  Order
+</a>
+
+</body>
+</html>
